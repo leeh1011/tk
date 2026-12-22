@@ -1,0 +1,13 @@
+services:
+  tk-bot:
+    build: .
+    image: tk-bot
+    restart: always
+    env_file: .env
+    environment:
+      TK_DB: /data/tk.db
+    volumes:
+      - tk-data:/data
+
+volumes:
+  tk-data:

@@ -1,13 +1,30 @@
 [workspace]
-members=["crates/tk-cli", "crates/tk-core"]
-resolver="2"
+members = ["crates/tk-core", "crates/tk-cli", "crates/tk-bot"]
+resolver = "2"
 
 [workspace.package]
-version="0.1.0"
-edition="2021"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.85"
+license = "MIT"
 
 [workspace.dependencies]
+tk-core = { path = "crates/tk-core" }
+
 anyhow = "1"
 thiserror = "1"
 rusqlite = { version = "0.32", features = ["bundled", "chrono"] }
 chrono = "0.4"
+chrono-tz = "0.10"
+
+clap = { version = "4.6", features = ["derive", "env"] }
+directories = "6"
+
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "time", "sync"] }
+teloxide = { version = "0.17", default-features = false, features = ["macros", "ctrlc_handler", "rustls"] }
+log = "0.4"
+env_logger = "0.11"
+
+tempfile = "3"
+assert_cmd = "2"
+predicates = "3"

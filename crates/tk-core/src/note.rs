@@ -1,6 +1,7 @@
 use chrono::{DateTime, Utc};
 
-#[derive(Debug, Clone)]
+/// 메모 한 개.
+#[derive(Debug, Clone, PartialEq)]
 pub struct Note {
     pub id: i64,
     pub body: String,
